@@ -4,6 +4,10 @@ import PokemonDetail from './PokemonDetail';
 import ComparePokemon from './ComparePokemon';
 import { useTheme } from './ThemeContext';
 import YourTeam from './yourTeam';
+import Dashboard from './Dashboard';
+import Charts from './Charts.jsx';
+import Skeletoncard from './Skeletoncard.jsx';
+import PokemonQuiz from './PokemonQuiz.jsx';
 
 function App() {
   const [search, setSearch] = useState(""); //SEARCHBAR
@@ -19,6 +23,7 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const [inteam, setInteam] = useState([]);
   const [showTeam, setShowTeam] = useState(false);
+  const [showQuiz, setShowQuiz] = useState(false);
 
   const perPage = 8; // Adjusted to 12 for better grid alignment (4x3 or 3x4)
 
@@ -178,7 +183,9 @@ function App() {
             return {
               name: details.name,
               type: details.types[0].type.name,
-              image: details.sprites.other.dream_world.front_default,
+              type1: details.types[1]?.type.name || null,
+              image: data.sprites.other?.dream_world?.front_default ||
+                data.sprites.other["official-artwork"].front_default,
               url: pokemon.url,
               favourite: false
             };
@@ -258,14 +265,6 @@ function App() {
           <option>steel</option>
         </select>
 
-        <label className="theme-checkbox" style={{ color: "black" }}>
-          FAVOURITES ⭐
-          <input
-            type="checkbox"
-            checked={favorite}
-            onChange={(e) => setFav(e.target.checked)}
-          />
-        </label>
 
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="default">Default Sort</option>
@@ -274,53 +273,118 @@ function App() {
           <option value="favFirst">Favourites First</option>
         </select>
 
+        <label className="poke-toggle">
+          <input
+            type="checkbox"
+            checked={favorite}
+            onChange={(e) => setFav(e.target.checked)}
+          />
+          <span className="pokeball"></span>
+          <span className="label-text">FAVOURITES </span>
+        </label>
+
+
         <button className="control-btn theme-toggle" onClick={toggleTheme}>
-          {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+          {theme === "light" ? "🌙" : "☀️"}
         </button>
 
-        <span className="fav-badge">Favourites: {favCount}</span>
         <button className="control-btn" onClick={() => clearFav()}>Clear Favourites</button>
-        <button className="control-btn" onClick={() => AllFav()}>Select All</button>
+        <button className="control-btn" onClick={() => AllFav()} style={{backgroundColor:'#4CAF50'}}>Select All</button>
         <button className="control-btn random-btn" onClick={() => randomPokemon()}> SURPRISE ME 🎲</button>
       </div>
 
       {error && <h2 className="error-msg">{error}</h2>}
       {!loading && filtered.length === 0 && <p className="no-data">No Pokemon Found</p>}
-      {loading && <h2 className="loading-msg">Loading.......</h2>}
+      {loading &&
+        Array.from({ length: 8 }).map((_, i) => (
+          <Skeletoncard key={i} />
+        ))
+      }
 
       {/* NEW: WRAPPED IN GRID CONTAINER */}
 
-        <div className="pokemon-grid">
-          {paginatedPage.map((x) => {
-            const isCompare = comparePokemon.some(p => p.url === x.url)
-            const isInTeam = inteam.some(p => x.name === p.name);
+      <div className="pokemon-grid">
+        {paginatedPage.map((x) => {
+          const isCompare = comparePokemon.some(p => p.url === x.url)
+          const isInTeam = inteam.some(p => x.name === p.name);
 
-            const len = comparePokemon.length
-            const teamCount = inteam.length;
+          const len = comparePokemon.length
+          const teamCount = inteam.length;
 
-            return (
-              <PokemonCard
-                key={x.url}
-                name={x.name}
-                type={x.type}
-                img={x.image}
-                onFav={() => fav(x.url)}
-                fav={x.favourite}
-                onClick={() => setselectedPokemon(x)}
-                toggle={() => toggleCompare(x)}
-                isCompare={isCompare}
-                len={len}
-                isInTeam={isInTeam}
-                teamCount={teamCount}
-                onTeamToggle={() => onTeamToggle(x)}
-              />
-            )
-          })}
+          return (
+            <PokemonCard
+              key={x.url}
+              name={x.name}
+              type={x.type}
+              type1={x.type1}
+              img={x.image}
+              onFav={() => fav(x.url)}
+              fav={x.favourite}
+              onClick={() => setselectedPokemon(x)}
+              toggle={() => toggleCompare(x)}
+              isCompare={isCompare}
+              len={len}
+              isInTeam={isInTeam}
+              teamCount={teamCount}
+              onTeamToggle={() => onTeamToggle(x)}
+            />
+          )
+        })}
+      </div>
+
+      <div className='dashboardDiv'>
+        <Dashboard
+          total={pokemons.length}
+          fav={favCount}
+          team={inteam.length}
+          most={mostCommon}
+          less={leastCommon}
+        />
+      </div>
+
+      <div className="team-btn" onClick={() => setShowTeam(true)}>
+        <div className='team-btn-inner'>
+          <span className="team-count">
+            {inteam.length}
+          </span>
         </div>
-        
-        <div className="team-btn" onClick={()=>setShowTeam(true)}>
-        
-        </div>
+      </div>
+
+      {showTeam && (
+        <>
+          <div className='drawer-overlay'
+            onClick={() => setShowTeam(false)}>
+          </div>
+
+          <div className={`team-drawer ${showTeam ? "open" : ""}`}>
+            <div className='drawer-header'>
+              <div className="teamHeader" onClick={() => setShowTeam(false)}>
+                <img
+                  src='/image.png'
+                  style={{ "width": 50, "height": 50 }}
+                  id='closeBtn'
+                >
+                </img>
+                <h2 className='myteamHeader'>TEAM : ({inteam.length}/6)</h2>
+              </div>
+            </div>
+            <YourTeam team={inteam} onRemove={onTeamToggle} />
+          </div>
+        </>
+      )}
+
+      <img
+        src='/MINIGAME.png'
+        className='quiz-btn'
+        onClick={() => setShowQuiz(true)}>
+
+      </img>
+
+      {showQuiz &&
+        <PokemonQuiz
+          pokemons={pokemons}
+          onClose={() => setShowQuiz(false)} />
+      }
 
       {selectedPokemon && (
         <PokemonDetail
@@ -329,28 +393,7 @@ function App() {
         ></PokemonDetail>
       )}
 
-      {showTeam && (
-        <>
-          <div  className='drawer-overlay'
-                onClick={()=>setShowTeam(false)}>
-          </div>
 
-          <div className={`team-drawer ${showTeam ? "open" : ""}`}>
-            <div className='drawer-header'>
-
-              <div onClick={()=>setShowTeam(false)}>
-                <img 
-                  src='/image.png'
-                  style={{"width":50}}
-                  id='closeBtn'
-                >
-                </img>
-              </div>
-            </div>
-            <YourTeam team={inteam} onRemove={onTeamToggle} />
-          </div>
-        </>
-      )} 
 
       {comparePokemon.length > 0 && (
         <div className="compare-status">
@@ -403,13 +446,9 @@ function App() {
               <strong>{type.toUpperCase()}</strong>: {x} ({((x / pokemons.length) * 100).toFixed(0)}%)
             </div>
           ))}
-          {sortedStats.length > 0 && (
-            <div className="common-stats">
-              <p><strong>Most Common:</strong> {mostCommon[0]}</p>
-              <p><strong>Least Common:</strong> {leastCommon[0]}</p>
-            </div>
-          )}
         </div>
+        <Charts pokemons={pokemons} team={inteam} />
+
       </div>
     </div>
   );

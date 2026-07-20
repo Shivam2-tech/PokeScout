@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import EvolutionModal from "./EvolutionModal";
+import TypeModal from "./TypeModal";
 
 function PokemonDetail({ pokemon, onClose }) {
     const [details, setDetails] = useState(null);
     const [loading, setLoading] = useState(true);
     const [showEvolve, setShowEvolve] = useState(false);
+    const [showType, setShowType] = useState(false);
+    const [showShiny, setShowShiny] = useState(false);
 
     const types = {
         grass: "#4CAF50",
@@ -42,20 +45,25 @@ function PokemonDetail({ pokemon, onClose }) {
                 const res = await fetch(pokemon.url);   // fetch details for this one Pokémon
                 const data = await res.json();
 
+
                 setDetails({
                     name: data.name,
                     type: data.types?.[0]?.type?.name || "unknown",
                     image:
                         data.sprites.other?.dream_world?.front_default ||
-                        data.sprites.front_default,
+                        data.sprites.other["official-artwork"].front_default,
+                    shiny: data.sprites.other["official-artwork"].front_shiny,
                     height: data.height,
                     weight: data.weight,
                     abilities: data.abilities.map((a) => a.ability.name),
                     stats: data.stats.map((s) => ({
                         name: s.stat.name,
                         value: s.base_stat,
-                    })),
+                    }))
                 });
+
+
+
                 setLoading(false);
             } catch (err) {
                 console.error("Failed to fetch details", err);
@@ -107,9 +115,26 @@ function PokemonDetail({ pokemon, onClose }) {
                                 <li key={ability}>{ability}</li>
                             ))}
                         </ol>
-
+                        <h5
+                            className="type-effective"
+                            onClick={() => setShowType(true)}
+                            style={{ "backgroundColor": types[details.type] }}>
+                            TYPE EFFECTIVENESS
+                        </h5>
+                        {showType && (
+                            <TypeModal
+                                pokemon={pokemon}
+                                onClose={() => setShowType(false)}
+                                type={details.type}
+                            />
+                        )}
                     </div>
-                    <img className="detail-img" src={details.image} alt={details.name} />
+
+                    <img
+                        className="detail-img"
+                        src={showShiny ? details.shiny : details.image}
+                        alt={details.name} />
+
                 </div>
 
                 <div className="stats-container">
@@ -144,9 +169,11 @@ function PokemonDetail({ pokemon, onClose }) {
                 </button>
 
                 {showEvolve && (
-                    <EvolutionModal pokemon={pokemon} onClose={()=>setShowEvolve(false)} img={details.image}/>
+                    <EvolutionModal pokemon={pokemon} onClose={() => setShowEvolve(false)} img={details.image} />
                 )}
                 <button id="clsbtn" onClick={onClose}>Close</button>
+                <button className="shiny-btn" onClick={() => setShowShiny(!showShiny)}>SHINY</button>
+
             </div>
         </div>
     );
