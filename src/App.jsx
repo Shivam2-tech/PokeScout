@@ -8,6 +8,9 @@ import Dashboard from './components/Dashboard.jsx'
 import Charts from './components/Charts.jsx'
 import Skeletoncard from './components/Skeletoncard.jsx';
 import PokemonQuiz from './components/PokemonQuiz.jsx';
+import Header from './components/Header.jsx';
+import Controls from './components/Controls.jsx';
+import types from './utils/typeColors.js';
 
 function App() {
   const [search, setSearch] = useState(""); //SEARCHBAR
@@ -26,27 +29,6 @@ function App() {
   const [showQuiz, setShowQuiz] = useState(false);
 
   const perPage = 8; // Adjusted to 12 for better grid alignment (4x3 or 3x4)
-
-  const types = {
-    grass: "#4CAF50",
-    fire: "#ea7a3c",
-    water: "#2196F3",
-    bug: "#94bc4a",
-    electric: "#e5c531",
-    fairy: "#e397d1",
-    normal: "#BDBDBD",
-    ground: "#D7CCC8",
-    poison: "#9C27B0",
-    fighting: "#cb5f48",
-    psychic: "#f098ff",
-    rock: "#78909C",
-    ghost: "#6C63FF",
-    dragon: "#6a7baf",
-    ice: "#80DEEA",
-    dark: "#736c75",
-    steel: "#8bb4a4",
-    flying: "#7da6de"
-  }
 
   // Filter by search
   const filtered = pokemons.filter(x =>
@@ -219,79 +201,20 @@ function App() {
 
   return (
     <div className={`body ${theme}`}>
-      <div className='header'>
-        <img
-          id="head"
-          src="/Pokemon-Logo-removebg-preview.png"
-          alt="Pokemon Logo"
-        />
 
-        <div className="search-container">
-          <span className="search-icon">🔎</span>
-          <input
-            className='SearchBox'
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Find a Pokémon..."
-          />
-          <img
-            src="https://upload.wikimedia.org/wikipedia/commons/5/53/Pok%C3%A9_Ball_icon.svg"
-            className="pokeball-icon"
-            alt="pokeball"
-          />
-        </div>
-      </div>
+      <Header search={search} setSearch={setSearch} />
 
-      <div className="inp">
-        <select value={dropDown} onChange={(e) => setDropDown(e.target.value)}>
-          <option value="all">All Types</option>
-          <option id="grass">grass</option>
-          <option>fire</option>
-          <option>water</option>
-          <option>bug</option>
-          <option>flying</option>
-          <option>electric</option>
-          <option>fairy</option>
-          <option>normal</option>
-          <option>ground</option>
-          <option>poison</option>
-          <option>fighting</option>
-          <option>psychic</option>
-          <option>rock</option>
-          <option>ghost</option>
-          <option>dragon</option>
-          <option>ice</option>
-          <option>dark</option>
-          <option>steel</option>
-        </select>
-
-
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="default">Default Sort</option>
-          <option value="az">A-Z</option>
-          <option value="za">Z-A</option>
-          <option value="favFirst">Favourites First</option>
-        </select>
-
-        <label className="poke-toggle">
-          <input
-            type="checkbox"
-            checked={favorite}
-            onChange={(e) => setFav(e.target.checked)}
-          />
-          <span className="pokeball"></span>
-          <span className="label-text">FAVOURITES </span>
-        </label>
-
-
-        <button className="control-btn theme-toggle" onClick={toggleTheme}>
-          {theme === "light" ? "🌙" : "☀️"}
-        </button>
-
-        <button className="control-btn" onClick={() => clearFav()}>Clear Favourites</button>
-        <button className="control-btn" onClick={() => AllFav()} style={{backgroundColor:'#4CAF50'}}>Select All</button>
-        <button className="control-btn random-btn" onClick={() => randomPokemon()}> SURPRISE ME 🎲</button>
-      </div>
+      <Controls dropdown={dropDown}
+                setDropDown={setDropDown}
+                sort={sort}
+                setSort={setSort}
+                favorite={favorite}
+                setFav={setFav}
+                theme={theme}
+                toggleTheme={toggleTheme}
+                clearFav={clearFav}
+                AllFav={AllFav}
+                randomPokemon={randomPokemon} />
 
       {error && <h2 className="error-msg">{error}</h2>}
       {!loading && filtered.length === 0 && <p className="no-data">No Pokemon Found</p>}
