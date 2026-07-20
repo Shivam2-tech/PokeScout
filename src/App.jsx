@@ -184,8 +184,8 @@ function App() {
               name: details.name,
               type: details.types[0].type.name,
               type1: details.types[1]?.type.name || null,
-              image: data.sprites.other?.dream_world?.front_default ||
-                data.sprites.other["official-artwork"].front_default,
+              image: details.sprites.other?.dream_world?.front_default ||
+                details.sprites.other["official-artwork"].front_default,
               url: pokemon.url,
               favourite: false
             };
