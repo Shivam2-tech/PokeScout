@@ -1,5 +1,5 @@
 /* ==========================================
-   KEEPING YOUR ORIGINAL STYLES 
+   GLOBAL & BODY STYLES 
    ========================================== */
 body {
   margin: 0;
@@ -69,114 +69,17 @@ select:focus {
   box-shadow: 0 0 0 2px rgba(52, 168, 224, 0.2);
 }
 
-/* Wrap your checkbox in a label */
-.theme-checkbox {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: bold;
-  color: #3b4cca;
-}
-
-.theme-checkbox input {
-  accent-color: #ffcb05; /* yellow Pokéball vibe */
-  transform: scale(1.2);
-}
-
-.card {
-  background-color: white;
-  border-radius: 20px;
-  padding: 20px;
-  text-align: center;
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  height: auto;
-  position: relative;
-}
-
-.card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-}
-
-.img {
-  height: 150px;
-  width: 200px;
-  border: 5px solid inherit;
-  margin-top: 10px;
-}
-
-.inp {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-
-}
-
-.inp select {
-  padding: 8px 12px;
-  border: 2px solid #3b4cca;
-  border-radius: 8px;
-  background-color: white;
-  font-weight: bold;
-  color: #3b4cca;
-  cursor: pointer;
-}
-
-.poke-toggle {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  font-weight: bold;
-  color: #3b4cca; /* Pokémon blue */
-}
-
-.poke-toggle input {
-  display: none; /* hide default checkbox */
-}
-
-.pokeball {
-  width: 24px;
-  height: 24px;
-  border: 2px solid #3b4cca;
-  border-radius: 50%;
-  background: linear-gradient(to bottom, #ff0000 50%, #ffffff 50%);
-  position: relative;
-  transition: transform 0.2s ease;
-}
-
-.pokeball::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  background: #3b4cca;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-
-.poke-toggle input:checked + .pokeball {
-  transform: scale(1.1);
-  box-shadow: 0 0 8px #ffcb05; /* glow when active */
-}
-
+/* ==========================================
+   HEADER & SEARCH STYLES
+   ========================================== */
 #head {
   display: flex;
   justify-content: center;
+  align-items: center;
   color: crimson;
   width: 250px;
   height: auto;
-  align-items: center;
-  margin-top: 0px;
+  margin-top: 0;
   margin-bottom: 75px;
 }
 
@@ -213,7 +116,7 @@ select:focus {
 
 .SearchBox:focus {
   border-color: #3b82f6;
-  box-shadow: 0 0 10px rgba(59, 130, 246, .3);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
 }
 
 .dark .SearchBox {
@@ -224,7 +127,7 @@ select:focus {
 
 .dark .SearchBox:focus {
   border-color: #ffcb05;
-  box-shadow: 0 0 15px rgba(255, 203, 5, .4);
+  box-shadow: 0 0 15px rgba(255, 203, 5, 0.4);
 }
 
 .search-icon {
@@ -241,7 +144,76 @@ select:focus {
 }
 
 /* ==========================================
-   NEW LAYOUT FIXES 
+   THEME TOGGLES & CHECKBOXES
+   ========================================== */
+.theme-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: bold;
+  color: #3b4cca;
+}
+
+.theme-checkbox input {
+  accent-color: #ffcb05;
+  transform: scale(1.2);
+}
+
+.poke-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #3b4cca;
+}
+
+.poke-toggle input {
+  display: none;
+}
+
+.pokeball {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #3b4cca;
+  border-radius: 50%;
+  background: linear-gradient(to bottom, #ff0000 50%, #ffffff 50%);
+  position: relative;
+  transition: transform 0.2s ease;
+}
+
+.pokeball::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #3b4cca;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.poke-toggle input:checked + .pokeball {
+  transform: scale(1.1);
+  box-shadow: 0 0 8px #ffcb05;
+}
+
+.light {
+  color: #222;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+.dark {
+  background: #121212;
+  color: white;
+  min-height: 100vh;
+  transition: all 0.3s ease;
+}
+
+/* ==========================================
+   GRID, CARDS & LAYOUT
    ========================================== */
 .pokemon-grid {
   display: grid;
@@ -254,6 +226,54 @@ select:focus {
   flex: 1;
 }
 
+.card {
+  background-color: white;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: auto;
+  position: relative;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.img {
+  height: 150px;
+  width: 200px;
+  border: 5px solid inherit;
+  margin-top: 10px;
+}
+
+.inp {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.inp select {
+  padding: 8px 12px;
+  border: 2px solid #3b4cca;
+  border-radius: 8px;
+  background-color: white;
+  font-weight: bold;
+  color: #3b4cca;
+  cursor: pointer;
+}
+
+/* ==========================================
+   PAGINATION & STATS
+   ========================================== */
 .pagination {
   display: flex;
   flex-direction: column;
@@ -277,6 +297,25 @@ select:focus {
   border-radius: 5px;
   border: 1px solid #333;
   cursor: pointer;
+}
+
+#prev,
+#next {
+  background: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #ddd;
+  margin: 0 10px;
+}
+
+#prev:hover,
+#next:hover,
+#pages:hover {
+  transform: scale(1.05);
+  background-color: red;
 }
 
 .stats-display {
@@ -305,14 +344,23 @@ select:focus {
   padding-top: 10px;
 }
 
-.fav-badge {
-  background: gold;
-  color: black;
-  padding: 5px 15px;
-  border-radius: 20px;
-  font-weight: bold;
+.stat-bar {
+  width: 100%;
+  height: 10px;
+  background-color: #ddd;
+  border-radius: 5px;
+  overflow: hidden;
+  margin-top: 4px;
 }
 
+.stat-fill {
+  height: 100%;
+  border-radius: 5px;
+}
+
+/* ==========================================
+   BUTTONS, BADGES & CONTROLS
+   ========================================== */
 .control-btn {
   padding: 8px 14px;
   border-radius: 10px;
@@ -333,252 +381,19 @@ select:focus {
   background: linear-gradient(180deg, #ffcb05, #f5a623);
   color: #3b4cca;
 }
+
 .active {
   background-color: gold !important;
   color: black;
   font-weight: bold;
 }
 
-/* ==========================================
-   MODAL BASICS
-   ========================================== */
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.6);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  perspective: 1000px;
-  z-index: 1000;
-  padding: 16px;
-  box-sizing: border-box;
-  overflow-y: auto;
-}
-
-.modal-content {
-  background: #fff;
-  padding: 20px 30px;
+.fav-badge {
+  background: gold;
+  color: black;
+  padding: 5px 15px;
   border-radius: 20px;
-  max-width: 400px;
-  width: 100%;
-  text-align: justify;
-  box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0.3);
-  transform: rotateY(180deg);
-  animation: flipIn 0.8s forwards;
-  overflow-y: auto;
-}
-
-.modal-content .detail-img {
-  width: 150px;
-  height: 150px;
-  object-fit: fill;
-  margin-bottom: 0%;
-  margin-left: 90px;
-  margin-top: 30px;
-  border: 1px solid white;
-  border-radius: 20px;
-  padding: 10px;
-}
-
-#clsbtn {
-  margin-right: 10px;
-  padding: 10px;
-  border: none;
-  border-radius: 8px;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.7rem;
-  cursor: pointer;
-  text-transform: uppercase;
-  background: #46c3f0;
-  color: #ffffff;
-  margin-top: 20px;
-}
-
-#clsbtn:hover {
-  transform: scale(1.05);
-}
-
-.light {
-  color: #222;
-  min-height: 100vh;
-  transition: all 0.3s ease;
-}
-
-.dark {
-  background: #121212;
-  color: white;
-  min-height: 100vh;
-  transition: all 0.3s ease;
-}
-
-@keyframes flipIn {
-  from {
-    transform: rotateY(90deg);
-    opacity: 0;
-  }
-
-  to {
-    transform: rotateY(0deg);
-    opacity: 1;
-  }
-}
-
-/* ==========================================
-   UPDATED COMPARE MODAL STYLES 
-   ========================================== */
-.modal-content.compare-modal {
-  width: 1000px;
-  max-width: 900px;
-  max-height: 500px;
-  text-align: center;
-  border-radius: 24px;
-  overflow: auto;
-}
-
-.dark .modal-content.compare-modal {
-  background-color: rgb(100, 87, 87);
-  color: white;
-}
-
-/* Clear, balanced two-column side-by-side display */
-.compare-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 4rem;
-  row-gap: 2rem;
-  align-items: start;
-  position: relative;
-}
-
-/* The vertical divider line down the middle separating the columns */
-.compare-grid::after {
-  content: "";
-  position: absolute;
-  top: 10%;
-  bottom: 10%;
-  left: 50%;
-  width: 1px;
-  background-color: #e0e0e0;
-  transform: translateX(-50%);
-}
-
-.compare-col {
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-  align-items: stretch;
-}
-
-.compare-img {
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 10px auto;
-  display: block;
-  object-fit: contain;
-}
-
-/* Layout for each individual stat block */
-.compare-row {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-/* Wrapper pushing label to the left and numeric score to the right */
-.compare-text-container {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.compare-label {
-  text-transform: uppercase;
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #7f8c8d;
-  text-align: left;
-}
-
-.compare-value {
-  text-align: right;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #7f8c8d;
-}
-
-/* Horizontal grey background track beneath labels */
-.compare-track {
-  width: 100%;
-  height: 12px;
-  background: #f0f0f0;
-  border-radius: 999px;
-  overflow: hidden;
-}
-
-/* Clean, solid blue loading bar indicator extending left-to-right */
-.compare-fill {
-  height: 100%;
-  background: #34a8e0;
-  border-radius: 999px;
-  transition: width 0.4s ease-out;
-}
-
-/* Responsive collapse rules for smaller displays */
-@media (max-width: 768px) {
-  .compare-grid {
-    grid-template-columns: 1fr;
-    row-gap: 3rem;
-  }
-
-  .compare-grid::after {
-    display: none;
-  }
-}
-
-/* ==========================================
-   MISCELLANEOUS BUTTONS & BADGES
-   ========================================== */
-.stat-bar {
-  width: 100%;
-  height: 10px;
-  background-color: #ddd;
-  border-radius: 5px;
-  overflow: hidden;
-  margin-top: 4px;
-}
-
-.stat-fill {
-  height: 100%;
-  border-radius: 5px;
-}
-
-#prev,
-#next {
-  background: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 10px;
-  font-weight: 700;
-  cursor: pointer;
-  box-shadow: 0 4px 0 #ddd;
-  margin-left: 10px;
-  margin-right: 10px;
-}
-
-#prev:hover,
-#next:hover {
-  transform: scale(1.05);
-  background-color: red;
-}
-
-#pages:hover {
-  background-color: red;
+  font-weight: bold;
 }
 
 #fav-active {
@@ -614,6 +429,9 @@ select:focus {
   color: white;
 }
 
+/* Shared Modal Action Button Base Styles */
+#clsbtn,
+#CloseCompBtn,
 #compare {
   margin-right: 10px;
   padding: 10px;
@@ -626,6 +444,18 @@ select:focus {
   text-transform: uppercase;
   background: #46c3f0;
   color: #ffffff;
+}
+
+#clsbtn {
+  margin-top: 20px;
+}
+
+#CloseCompBtn {
+  margin-top: 0;
+}
+
+#clsbtn:hover {
+  transform: scale(1.05);
 }
 
 .type-badges {
@@ -649,23 +479,228 @@ select:focus {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
-#pokesquare {
-  display: flex;
-}
-
-#CloseCompBtn {
-  margin-right: 10px;
-  padding: 10px;
+.shiny-btn {
+  position: relative;
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(45deg, #ffcb05, #ff9900);
   border: none;
   border-radius: 8px;
-  font-family: inherit;
-  font-weight: 600;
-  font-size: 0.7rem;
   cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
+  transition: transform 0.2s ease;
+  min-width: 120px;
+  height: 50px;
+  margin-bottom: 0;
+}
+
+.shiny-btn:disabled {
+  cursor: not-allowed;
+}
+
+.shiny-btn:hover {
+  transform: scale(1.05);
+}
+
+.shiny-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.3) 100%
+  );
+  transform: skewX(-25deg);
+}
+
+.shiny-btn:hover::before {
+  animation: shine 0.8s ease forwards;
+}
+
+@keyframes shine {
+  0% {
+    left: -75%;
+  }
+  100% {
+    left: 125%;
+  }
+}
+
+/* ==========================================
+   MODALS
+   ========================================== */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+  z-index: 1000;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 100%;
+  text-align: justify;
+  box-shadow: 0 0 20px 10px rgba(0, 0, 0, 0.3);
+  transform: rotateY(180deg);
+  animation: flipIn 0.8s forwards;
+  overflow-y: auto;
+}
+
+.modal-content .detail-img {
+  width: 150px;
+  height: 150px;
+  object-fit: fill;
+  margin-left: 90px;
+  margin-top: 30px;
+  margin-bottom: 0;
+  border: 1px solid white;
+  border-radius: 20px;
+  padding: 10px;
+}
+
+@keyframes flipIn {
+  from {
+    transform: rotateY(90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* COMPARE MODAL */
+.modal-content.compare-modal {
+  width: 1000px;
+  max-width: 900px;
+  max-height: 500px;
+  text-align: center;
+  border-radius: 24px;
+  overflow: auto;
+}
+
+.dark .modal-content.compare-modal {
+  background-color: rgb(100, 87, 87);
+  color: white;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 4rem;
+  row-gap: 2rem;
+  align-items: start;
+  position: relative;
+}
+
+.compare-grid::after {
+  content: "";
+  position: absolute;
+  top: 10%;
+  bottom: 10%;
+  left: 50%;
+  width: 1px;
+  background-color: #e0e0e0;
+  transform: translateX(-50%);
+}
+
+.compare-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: stretch;
+}
+
+.compare-img {
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 10px auto;
+  display: block;
+  object-fit: contain;
+}
+
+.compare-row {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compare-text-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.compare-label {
   text-transform: uppercase;
-  background: #46c3f0;
-  color: #ffffff;
-  margin-top: 0px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #7f8c8d;
+  text-align: left;
+}
+
+.compare-value {
+  text-align: right;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #7f8c8d;
+}
+
+.compare-track {
+  width: 100%;
+  height: 12px;
+  background: #f0f0f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.compare-fill {
+  height: 100%;
+  background: #34a8e0;
+  border-radius: 999px;
+  transition: width 0.4s ease-out;
+}
+
+@media (max-width: 768px) {
+  .compare-grid {
+    grid-template-columns: 1fr;
+    row-gap: 3rem;
+  }
+
+  .compare-grid::after {
+    display: none;
+  }
+}
+
+/* ==========================================
+   TEAM DRAWER & TEAM PANEL
+   ========================================== */
+#pokesquare {
+  display: flex;
 }
 
 .teamPanel {
@@ -719,11 +754,15 @@ select:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, .25);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
   cursor: pointer;
   z-index: 999;
   overflow: visible;
   color: transparent;
+}
+
+.team-btn:hover {
+  transform: scale(1.05);
 }
 
 .team-count {
@@ -744,10 +783,6 @@ select:focus {
   z-index: 1000;
 }
 
-.team-btn:hover {
-  transform: scale(1.05);
-}
-
 .team-btn-inner {
   position: relative;
   width: 100%;
@@ -761,7 +796,7 @@ select:focus {
 .drawer-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, .45);
+  background: rgba(0, 0, 0, 0.45);
   z-index: 150;
 }
 
@@ -772,8 +807,8 @@ select:focus {
   width: 340px;
   height: 100vh;
   background: rgb(188, 79, 79);
-  box-shadow: -8px 0 25px rgba(0, 0, 0, .25);
-  transition: .35s ease;
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.25);
+  transition: 0.35s ease;
   z-index: 1000;
   overflow-y: auto;
   padding: 25px;
@@ -783,16 +818,15 @@ select:focus {
   right: 0;
 }
 
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
-}
-
+.drawer-header,
 .teamHeader {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header {
+  margin-bottom: 20px;
 }
 
 .myteamHeader {
@@ -805,47 +839,7 @@ select:focus {
   height: 30px;
 }
 
-#myteamImg {
-  width: 40px;
-  height: 40px;
-  transition: .25s;
-}
-
-#myteamImg:hover {
-  transform: scale(1.15) rotate(50deg);
-}
-
-#myteamImg:disabled {
-  opacity: .45;
-  cursor: not-allowed;
-  filter: grayscale(.6);
-}
-
-#myteamImg.catch {
-  animation: catch .45s ease;
-}
-
-@keyframes catch {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-
-  40% {
-    transform: scale(.8) rotate(180deg);
-  }
-
-  70% {
-    transform: scale(1.2) rotate(320deg);
-  }
-
-  100% {
-    transform: scale(1) rotate(360deg);
-  }
-}
-
 #my-team:disabled {
-  border-radius: 20px;
-  height: 30px;
   background-color: rgba(245, 11, 11, 0.32);
 }
 
@@ -854,6 +848,44 @@ select:focus {
   transform: scale(1.05);
 }
 
+#myteamImg {
+  width: 40px;
+  height: 40px;
+  transition: 0.25s;
+}
+
+#myteamImg:hover {
+  transform: scale(1.15) rotate(50deg);
+}
+
+#myteamImg:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  filter: grayscale(0.6);
+}
+
+#myteamImg.catch {
+  animation: catch 0.45s ease;
+}
+
+@keyframes catch {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  40% {
+    transform: scale(0.8) rotate(180deg);
+  }
+  70% {
+    transform: scale(1.2) rotate(320deg);
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+/* ==========================================
+   DASHBOARD & TYPE EFFECTIVENESS
+   ========================================== */
 .typeEffective {
   display: flex;
   flex-direction: column;
@@ -882,7 +914,6 @@ select:focus {
 .dashboard {
   display: flex;
   gap: 20px;
-  margin: 30px;
   padding: 8px 14px;
   color: #000000;
   border: none;
@@ -892,8 +923,7 @@ select:focus {
   transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
   background: rgba(255, 255, 255, 0.15);
   backdrop-filter: blur(10px);
-  margin-top: 60px;
-  margin-bottom: 50px;
+  margin: 60px 30px 50px 30px;
 }
 
 .dashboard:hover {
@@ -932,10 +962,12 @@ select:focus {
   width: 95%;
   padding: 25px;
   border-radius: 20px;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, .08);
-  ;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
 }
 
+/* ==========================================
+   SKELETON LOADERS
+   ========================================== */
 .skeleton-card {
   animation: pulse 1.2s infinite;
 }
@@ -973,116 +1005,55 @@ select:focus {
 }
 
 @keyframes pulse {
-  0% {
-    opacity: .5;
+  0%, 100% {
+    opacity: 0.5;
   }
-
   50% {
     opacity: 1;
   }
-
-  100% {
-    opacity: .5;
-  }
 }
 
-.shiny-btn {
-  position: relative;
-  display: inline-block;
-  padding: 12px 28px;
-  font-size: 15px;
-  font-weight: bold;
-  color: #fff;
-  background: linear-gradient(45deg, #ffcb05, #ff9900);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  overflow: hidden;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4);
-  transition: transform 0.2s ease;
-  min-width: 120px;
-  height: 50px;
-  margin-bottom: 0;
+/* ==========================================
+   QUIZ COMPONENT STYLES
+   ========================================== */
+.quizTitle {
+  display: flex;
+  justify-content: center;
+  color: yellow;
 }
 
-.shiny-btn:disabled {
-  cursor: not-allowed;
-}
-
-/* Hover scale effect */
-.shiny-btn:hover {
-  transform: scale(1.05);
-}
-
-/* Shine effect */
-.shiny-btn::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -75%;
-  width: 50%;
-  height: 100%;
-  background: linear-gradient(120deg,
-      rgba(255, 255, 255, 0.3) 0%,
-      rgba(255, 255, 255, 0.6) 50%,
-      rgba(255, 255, 255, 0.3) 100%);
-  transform: skewX(-25deg);
-}
-
-/* Animation for shine sweep */
-.shiny-btn:hover::before {
-  animation: shine 0.8s ease forwards;
-}
-
-@keyframes shine {
-  0% {
-    left: -75%;
-  }
-
-  100% {
-    left: 125%;
-  }
+.quiz-reveal,
+.quiz-hide {
+  transition: 0.4s;
+  display: block;
+  margin: 0 auto;
+  animation: fadeIn 1s ease;
+  padding: 5px;
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
 }
 
 .quiz-reveal {
   filter: brightness(1);
-  transition: .4s;
-  display: block;
-  margin: 0 auto;
-  /* centers horizontally */
-  width: 180px;
-  animation: fadeIn 1s ease;
-  padding: 5px;
-  width: 300px;
-  /* fixed width */
-  height: 250px;
-  object-fit: contain;
 }
 
 .quiz-hide {
   filter: brightness(0);
-  transition: .4s;
-  display: block;
-  margin: 0 auto;
-  /* centers horizontally */
-  width: 180px;
-  animation: fadeIn 1s ease;
-  padding: 5px;
-  width: 250px;
-  /* fixed width */
-  height: 250px;
-  object-fit: contain;
 }
 
 .hmm {
   background: #ffcb05;
-  /* Pokémon yellow */
   border: 2px solid #3b4cca;
-  /* Pokémon blue */
   font-weight: bold;
   transition: transform 0.2s ease;
-  margin-top: 20;
+  margin-top: 20px;
+}
+
+.hmm:hover {
+  transform: scale(1.1);
+  background: #3b4cca;
+  color: white;
 }
 
 .options {
@@ -1092,30 +1063,18 @@ select:focus {
   align-items: center;
 }
 
-.hmm:hover {
-  transform: scale(1.1);
-  background: #3b4cca;
-  color: white;
-}
-
 .score-badge {
   background: #ffcb05;
   color: #2a75bb;
-
   padding: 8px 16px;
-
   border-radius: 999px;
-
   font-weight: 700;
-
   font-size: 1rem;
-
-  box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 
 .score-badge::before {
   content: "⚪️";
-  /* Pokéball emoji placeholder */
   margin-right: 8px;
 }
 
@@ -1135,8 +1094,8 @@ select:focus {
   z-index: 999;
   background: #4CAF50;
   color: white;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
-  transition: .25s;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: 0.25s;
 }
 
 .quiz-btn:hover {
@@ -1168,11 +1127,7 @@ select:focus {
   border: 2px solid white;
 }
 
-.correct:hover {
-  transform: scale(1.1);
-  color: white;
-}
-
+.correct:hover,
 .wrong:hover {
   transform: scale(1.1);
   color: white;
@@ -1183,7 +1138,7 @@ select:focus {
   color: #fff;
   border-radius: 8px;
   padding: 8px 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.6s ease, bounce 0.6s ease 0.2s;
   display: flex;
   justify-content: center;
@@ -1195,7 +1150,7 @@ select:focus {
   color: #fff;
   border-radius: 8px;
   padding: 8px 12px;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.6s ease, shake 0.4s ease;
   display: flex;
   justify-content: center;
@@ -1204,17 +1159,9 @@ select:focus {
 
 .quizImgContainer {
   width: 200px;
-  /* fixed width */
   height: 200px;
-  /* fixed height */
   display: flex;
   justify-content: center;
   align-items: center;
   margin: 0 auto;
-  /* centers horizontally */
-}
-.quizTitle{
-  display: flex;
-  justify-content: center;
-  color: yellow;
 }

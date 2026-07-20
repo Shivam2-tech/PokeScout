@@ -1,13 +1,13 @@
 import { useState, useEffect } from 'react';
-import PokemonCard from './PokemonCard';
-import PokemonDetail from './PokemonDetail';
-import ComparePokemon from './ComparePokemon';
-import { useTheme } from './ThemeContext';
-import YourTeam from './yourTeam';
-import Dashboard from './Dashboard';
-import Charts from './Charts.jsx';
-import Skeletoncard from './Skeletoncard.jsx';
-import PokemonQuiz from './PokemonQuiz.jsx';
+import PokemonCard from './components/PokemonCard.jsx';
+import PokemonDetail from './components/PokemonDetail.jsx';
+import ComparePokemon from './components/ComparePokemon.jsx';
+import { useTheme } from './context/ThemeContext';
+import YourTeam from './components/yourTeam.jsx';
+import Dashboard from './components/Dashboard.jsx'
+import Charts from './components/Charts.jsx'
+import Skeletoncard from './components/Skeletoncard.jsx';
+import PokemonQuiz from './components/PokemonQuiz.jsx';
 
 function App() {
   const [search, setSearch] = useState(""); //SEARCHBAR
